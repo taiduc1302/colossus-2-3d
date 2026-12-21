@@ -1,0 +1,61 @@
+<style>
+#xo-top{position:fixed;z-index:40;left:1.4vw;top:9vh;display:flex;gap:6px;font:600 12px "Segoe UI",Arial,sans-serif}
+#xo-top button,#xo-top a{font:inherit;letter-spacing:.08em;text-transform:uppercase;color:#192437;background:rgba(255,255,255,.94);border:1px solid #192437;padding:6px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#xo-top a.hot{background:#e8601c;border-color:#e8601c;color:#fff}
+#xo-stages{position:fixed;z-index:45;left:1.4vw;top:calc(9vh + 34px);width:min(380px,92vw);max-height:70vh;overflow:auto;background:#fff;box-shadow:0 8px 30px rgba(10,18,30,.35);font:13px "Segoe UI",Arial,sans-serif;color:#192437;display:none}
+#xo-stages.on{display:block}
+#xo-stages div{display:flex;gap:8px;align-items:baseline;padding:7px 12px;border-bottom:1px solid #e4e8ee;cursor:pointer}#xo-stages div:hover{background:#f3f5f8}
+#xo-stages b{font-weight:600;color:#e8601c;min-width:22px}#xo-stages i{font-style:normal;margin-left:auto;font-size:10px;letter-spacing:.1em;color:#647084}
+#xo-help{position:fixed;z-index:60;inset:0;background:rgba(9,13,21,.62);display:flex;align-items:center;justify-content:center;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#192437}
+#xo-help.off{display:none}
+#xo-help .box{width:min(640px,92vw);max-height:90vh;overflow:auto;background:#fff;padding:22px 26px;box-sizing:border-box;border-top:5px solid #e8601c}
+#xo-help h1{font:600 26px/1.1 "Bahnschrift SemiBold Condensed","Bahnschrift","Arial Narrow",Arial,sans-serif;text-transform:uppercase;margin:0 0 8px}
+#xo-help h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e8601c;margin:14px 0 4px}
+#xo-help ul{margin:0;padding-left:18px}#xo-help li{margin:2px 0}
+#xo-help .tags span{display:inline-block;font-size:11px;letter-spacing:.1em;border:1px solid #192437;padding:1px 6px;margin-right:4px}
+#xo-help .small{font-size:12px;color:#647084;margin-top:12px}
+#xo-help .go{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#xo-help .go button{font:600 13px "Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;cursor:pointer;border:1px solid #192437;background:#fff;color:#192437}
+#xo-help .go button.main{background:#192437;color:#fff}
+#xo-help a{color:#c4470f}
+@media (max-aspect-ratio:1/1){#ui{gap:1.5vw!important}#ui button{font-size:3.1vw!important;padding:1.1vh 2.6vw!important;min-width:0!important}#xo-top{top:7vh;left:3vw}#xo-stages{top:calc(7vh + 30px);left:3vw}}
+@media (max-width:700px){#xo-top{font-size:10px;gap:4px}#xo-top button,#xo-top a{padding:5px 7px}#xo-top .wide{display:none}#xo-help h1{font-size:21px}#xo-help{font-size:13px}}
+</style>
+<div id="xo-top"><button id="xo-stb">Stages &#9662;</button><button id="xo-hb">How to use</button><a class="hot wide" href="__YT__" target="_blank" rel="noopener">Watch the film</a><a class="wide" href="__ARTICLE__" target="_blank" rel="noopener">Read the article</a></div>
+<div id="xo-stages"></div>
+<div id="xo-help"><div class="box">
+<h1>Colossus 2, built step by step in 3D</h1>
+<div>How the Memphis site of the world's largest AI data center could have been built: from a finished warehouse next to a forest in February 2025 to about 1.2&nbsp;GW of AI computers by late 2026. A civil estimator's reconstruction from public data: lidar, aerial photos, satellite images, county records and public bid prices.</div>
+<h2>How to use</h2>
+<ul>
+<li><b>Play</b> runs the whole build in about two minutes. <b>Next</b> and <b>Back</b> go one stage at a time; <b>Stages</b> (top) jumps to any of the 16.</li>
+<li>The plan sheet and the numbers follow the stage.</li>
+<li><b>Drag</b> to turn the view, <b>right-drag</b> or <b>Shift + drag</b> to move it, <b>scroll</b> to zoom. On a phone, one finger turns the view. <b>Reset view</b> returns to the stage's camera.</li>
+</ul>
+<h2>What is real and what is a concept</h2>
+<div class="tags"><span>RECORD</span> public records and reports &nbsp; <span>MEASURED</span> traced on aerial photos and lidar</div>
+<div class="tags" style="margin-top:4px"><span>CONCEPT</span> the author's assumption &nbsp; <span>ESTIMATE</span> the author's cost estimate</div>
+<div class="small">Illustration from public data. The engineering, the hall layout and the build order are the author's concept, not xAI's design. Not affiliated with SpaceX, SpaceX Super Intelligence or xAI. Machine models CC BY 4.0, textures CC0: <a href="__REPO__" target="_blank" rel="noopener">credits and sources</a>. Made by <a href="https://www.linkedin.com/in/vutaiduc/" target="_blank" rel="noopener">Michael Vu</a>, civil estimator.</div>
+<div style="margin-top:10px"><a href="__YT__" target="_blank" rel="noopener">Watch the 3-minute film</a> &nbsp;&middot;&nbsp; <a href="__ARTICLE__" target="_blank" rel="noopener">Read the article</a></div>
+<div class="go"><button class="main" id="xo-tour">Start the tour</button><button id="xo-free">Explore on my own</button></div>
+</div></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), help = $("xo-help"), list = $("xo-stages");
+  const ready = () => window.FILM && window.FILM_READY && $("next") && $("back");
+  const stepNow = () => { const F = window.FILM, t = (window.FILM.info && 0) || null; const n = $("number"); const k = n ? parseInt(n.textContent, 10) - 1 : 0; return isNaN(k) ? 0 : k; };
+  function jump(k) { if (!ready()) return; const n = window.FILM.steps.length; for (let i = 0; i < n; i++) $("back").click(); for (let i = 0; i < k; i++) $("next").click(); }
+  function fromStart() { const bar = $("bar"), r = bar.getBoundingClientRect(); if (r.width > 0) bar.dispatchEvent(new MouseEvent("click", { clientX: r.left + 1, bubbles: true })); else jump(0); }
+  function build() {
+    if (!ready()) { setTimeout(build, 300); return; }
+    window.FILM.steps.forEach((s, i) => { const d = document.createElement("div"); d.innerHTML = "<b>" + String(i + 1).padStart(2, "0") + "</b><span></span><i></i>"; d.querySelector("span").textContent = s.title; d.querySelector("i").textContent = s.kind || ""; d.onclick = () => { list.classList.remove("on"); jump(i); }; list.appendChild(d); });
+  }
+  $("xo-stb").onclick = e => { e.stopPropagation(); list.classList.toggle("on"); };
+  document.addEventListener("click", e => { if (!list.contains(e.target) && e.target.id !== "xo-stb") list.classList.remove("on"); });
+  $("xo-hb").onclick = () => help.classList.remove("off");
+  $("xo-free").onclick = () => help.classList.add("off");
+  $("xo-tour").onclick = () => { help.classList.add("off"); const go = () => { if (!ready()) { setTimeout(go, 300); return; } fromStart(); const p = $("play"); if (p && p.textContent !== "Pause") p.click(); }; go(); };
+  help.onclick = e => { if (e.target === help) help.classList.add("off"); };
+  build();
+})();
+</script>
