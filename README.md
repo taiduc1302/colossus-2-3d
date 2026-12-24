@@ -8,6 +8,7 @@ This is a civil estimator's reconstruction from public data: lidar, aerial photo
 
 - Film (3 min): https://youtu.be/dwTAiMOj37o
 - Article and newsletter: https://www.linkedin.com/newsletters/applied-ai-for-estimating-7492958600961675265
+- Episode 2 of the series, the data center in the sea off Shanghai: 3D page https://taiduc1302.github.io/lingang-3d/, film https://youtu.be/yH6Sb2yTNLs
 
 ## How to use
 
