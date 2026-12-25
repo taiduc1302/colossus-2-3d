@@ -4438,7 +4438,7 @@ const KIT = window.KIT = {};
 <div id="loadtxt" style="font-weight:400;font-size:13px;color:#647084">Loading the site, the buildings and the machines (about 50 MB)</div></div></div>
 <script>
 (async () => {
-  const names = ["excavator", "bdozer", "adt", "water", "soil", "loader", "tele", "pickup", "flat", "box20", "mixer", "pumpt", "grader", "survey", "toilet", "ltower"], got = {}, total = 35932334; let done = 0;
+  const names = ["excavator", "bdozer", "adt", "water", "soil", "loader", "tele", "pickup", "flat", "box20", "mixer", "pumpt", "grader", "survey", "toilet", "ltower", "eq_battery", "eq_battery_far", "eq_battery_mid", "eq_beam", "eq_cdu", "eq_cell", "eq_cell_n", "eq_cell_s", "eq_chiller", "eq_chiller_far", "eq_chiller_mid", "eq_column", "eq_crane", "eq_drycooler", "eq_drycooler_far", "eq_elec", "eq_gallery_east", "eq_gallery_west", "eq_hall", "eq_hydrant", "eq_main", "eq_mech", "eq_mvskid", "eq_mvskid_far", "eq_padxf", "eq_pod", "eq_rack", "eq_trailer", "eq_trailer_far", "eq_trailer_mid", "eq_transformer", "eq_transformer_far", "eq_truss"], got = {}, total = 36719371; let done = 0;
   const bar = document.getElementById("loadbar"), txt = document.getElementById("loadtxt");
   const show = () => { bar.style.width = Math.min(100, 100 * done / total).toFixed(1) + "%"; };
   async function one(k) {
@@ -4454,7 +4454,7 @@ const KIT = window.KIT = {};
   } catch (e) { txt.textContent = "Could not load: " + e.message; console.error(e); return; }
   const orig = KIT.bytes; KIT.bytes = s => s instanceof Uint8Array ? s : orig(s);
   window.GLB = got; txt.textContent = "Building the scene...";
-  const s = document.createElement("script"); s.src = "scene.js?v=6"; s.onload = () => setTimeout(() => { document.getElementById("load").remove(); }, 400); document.body.appendChild(s);
+  const s = document.createElement("script"); s.src = "scene.js?v=e81d74e8"; s.onload = () => setTimeout(() => { document.getElementById("load").remove(); }, 400); document.body.appendChild(s);
 })();
 </script>
 <style>
