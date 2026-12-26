@@ -33,17 +33,19 @@ Every stage carries a tag:
 - `CONCEPT`: the author's assumption.
 - `ESTIMATE`: the author's cost estimate.
 
-The engineering, the hall layout and the build order are a concept, not the owner's design. Illustration from public data. Not affiliated with SpaceX, SpaceX Super Intelligence or xAI.
+The engineering, the hall layout and the build order are a concept, not the owner's design. The equipment (battery blocks, chillers, racks, switchboards, transformers, pipes) has typical shapes and sizes, it is not a maker's product. Illustration from public data. Not affiliated with SpaceX, SpaceX Super Intelligence or xAI.
 
 ## Files
 
 - `docs/`: the page as served by GitHub Pages.
   - `index.html`: page, engine, three.js.
   - `scene.js`: the scene and its data.
-  - `models/`: machine models, gzip.
+  - `models/`: machine models, gzip. `eq_*` is the equipment made as exact parts.
   - textures.
 - `tools/build_site.py`: builds `docs/` from the scene and the 3D kit. Those two stay outside this repository.
 - `web/overlay.html`: the help, the stage menu and the links.
+- `web/equipment.js`, `web/models/`: the equipment and the code that stands it in the scene. Near the camera an exact part, further away a lighter version. The scripts that make the models stay outside this repository.
+- `tools/add_equipment.py`: puts both into `docs/`. `build_site.py` calls it; it also runs on its own: `python tools/add_equipment.py docs`.
 - `CREDITS.md`: models, textures, libraries and data, with their licences.
 
 Made by [Michael Vu](https://www.linkedin.com/in/vutaiduc/), civil estimator.

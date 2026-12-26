@@ -23,6 +23,10 @@ All from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0
 | `docs/models/toilet.glb.gz` | [Porta Potty | Porta Loo](https://sketchfab.com/3d-models/porta-potty-porta-loo-b970702ea74a456e89673e73cfb6d873) | Sean Thomas | CC BY 4.0 |
 | `docs/models/ltower.glb.gz` | [Light Tower](https://sketchfab.com/3d-models/light-tower-9addea6a4129438b83a1fc3ed4a784ec) | krambulini | CC BY 4.0 |
 
+## Equipment models
+
+`docs/models/eq_*.glb.gz` are the author's own models: battery blocks, chillers and trailers, cooling cells, dry coolers, transformers, a crawler crane, steel, racks, coolant units, switchboards, pipes. Python scripts build them from a table of sizes with [build123d](https://github.com/gumyr/build123d) (Apache 2.0) and check every part. Typical shapes, no maker's drawings.
+
 ## Textures, sky and plants
 
 From [Poly Haven](https://polyhaven.com), CC0: gravel_floor_02, aerial_asphalt_01, brown_mud_02, dry_mud_field_001, grass_ground, leafy_grass, gray_rocks, rust_coarse_01, concrete_wall_008, brushed_concrete, kloofendal_48d_partly_cloudy_puresky; the plant sheet is a render of tree_small_02, island_tree_01, island_tree_02, searsia_lucida, grass_medium_01 and grass_medium_02. Reduced in size, colours not changed.

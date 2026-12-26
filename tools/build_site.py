@@ -8,8 +8,10 @@ Unlike the kit's build.py (one self-contained HTML, 110 MB), it writes separate 
   scene.js          the scene and its data
   tex/, sky_band.jpg, plants.webp   textures loaded by URL
   models/*.glb.gz   the machine models, gzip; the page unpacks them with DecompressionStream
+  models/eq_*       the equipment made as exact parts, see add_equipment.py
 so every file stays far below GitHub's 100 MB limit and the models download about half as heavy."""
 import argparse, base64, gzip, json, pathlib, re, shutil
+import add_equipment
 
 MODELS = {"excavator": "excavator_dgm1660", "bdozer": "dozer_bulldozer", "adt": "artic_truck_adt", "water": "watertruck_kraz_250",
           "soil": "roller_road_roller", "loader": "loader_wheel_loader", "tele": "telehandler_telehandler_telescopic_forklift",
@@ -85,6 +87,7 @@ def main():
     shutil.copy2(web / "og.jpg", out / "og.jpg")
     assert loader in html, "loader not placed"
     (out / "index.html").write_text(html, encoding="utf-8")
+    add_equipment.apply(out)                                    # the exact equipment in the places of the boxes
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("site", out, "files", sum(1 for f in out.rglob("*") if f.is_file()), "total", round(size / 1e6, 1), "MB; models gz", round(total / 1e6, 1), "MB; scene.js", round((out / "scene.js").stat().st_size / 1e6, 1), "MB")
 
