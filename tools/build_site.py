@@ -11,7 +11,7 @@ Unlike the kit's build.py (one self-contained HTML, 110 MB), it writes separate 
   models/eq_*       the equipment made as exact parts, see add_equipment.py
 so every file stays far below GitHub's 100 MB limit and the models download about half as heavy."""
 import argparse, base64, gzip, json, pathlib, re, shutil
-import add_equipment
+import add_equipment, slim_models
 
 MODELS = {"excavator": "excavator_dgm1660", "bdozer": "dozer_bulldozer", "adt": "artic_truck_adt", "water": "watertruck_kraz_250",
           "soil": "roller_road_roller", "loader": "loader_wheel_loader", "tele": "telehandler_telehandler_telescopic_forklift",
@@ -24,7 +24,7 @@ SCENE_FILES = ["cuts.js", "bshots.js", "data.js", "panel_data.js", "people.js", 
 LOADER = r"""<div id="load" style="position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#c9d3de;font:600 15px 'Segoe UI',Arial,sans-serif;color:#192437">
 <div style="width:min(420px,80vw);text-align:center"><div style="letter-spacing:.14em;text-transform:uppercase">Colossus 2 &middot; 3D build</div>
 <div style="height:6px;background:#fff;margin:14px 0 8px"><div id="loadbar" style="height:100%;width:0;background:#e8601c"></div></div>
-<div id="loadtxt" style="font-weight:400;font-size:13px;color:#647084">Loading the site, the buildings and the machines (about 50 MB)</div></div></div>
+<div id="loadtxt" style="font-weight:400;font-size:13px;color:#647084">Loading the site, the buildings and the machines (about 40 MB)</div></div></div>
 <script>
 (async () => {
   const names = __NAMES__, got = {}, total = __TOTAL__; let done = 0;
@@ -87,6 +87,7 @@ def main():
     shutil.copy2(web / "og.jpg", out / "og.jpg")
     assert loader in html, "loader not placed"
     (out / "index.html").write_text(html, encoding="utf-8")
+    slim_models.apply(out)                                      # rounds the noise off the machine models: 11 of 51 MB less to load
     add_equipment.apply(out)                                    # the exact equipment in the places of the boxes
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print("site", out, "files", sum(1 for f in out.rglob("*") if f.is_file()), "total", round(size / 1e6, 1), "MB; models gz", round(total / 1e6, 1), "MB; scene.js", round((out / "scene.js").stat().st_size / 1e6, 1), "MB")

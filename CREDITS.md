@@ -2,7 +2,7 @@
 
 ## 3D models of machines
 
-All from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Stored gzip-compressed, geometry and textures not changed.
+All from Sketchfab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed for the page: numbers rounded (points to about 0.1 mm), unused texture coordinates left out, PNG pictures stored as lossless WebP (`tools/slim_models.py`), gzip-compressed. Shapes, parts and pictures are the originals.
 
 | File | Model | Author | Licence |
 |---|---|---|---|

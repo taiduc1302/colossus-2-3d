@@ -22,7 +22,7 @@ This is a civil estimator's reconstruction from public data: lidar, aerial photo
 | Scroll | Zooms. |
 | **Reset view** | Returns to the stage's camera. |
 
-The page loads about 50 MB the first time. A desktop browser works best; phones work too.
+The page loads about 40 MB the first time. A desktop browser works best; phones work too.
 
 ## What is real and what is a concept
 
@@ -46,6 +46,7 @@ The engineering, the hall layout and the build order are a concept, not the owne
 - `web/overlay.html`: the help, the stage menu and the links.
 - `web/equipment.js`, `web/models/`: the equipment and the code that stands it in the scene. Near the camera an exact part, further away a lighter version. The scripts that make the models stay outside this repository.
 - `tools/add_equipment.py`: puts both into `docs/`. `build_site.py` calls it; it also runs on its own: `python tools/add_equipment.py docs`.
+- `tools/slim_models.py`: rounds the noise off the numbers in the machine models, so that they load faster. `build_site.py` calls it.
 - `CREDITS.md`: models, textures, libraries and data, with their licences.
 
 Made by [Michael Vu](https://www.linkedin.com/in/vutaiduc/), civil estimator.
