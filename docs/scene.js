@@ -863,8 +863,9 @@ window.PANEL = (K => {
       // the visible copy of a mesh of boxes: every frame it takes the boxes that no part stands for
       const twin = old => { if (!twins.has(old)) { const g = instanced(old.geometry, old.material, old.instanceMatrix.count, old, old.castShadow, "box"); g.receiveShadow = old.receiveShadow; twins.set(old, { g, k: 0 }); } return twins.get(old); };
       // base: the boxes that tell the places. levels: [pixels per metre from which it is drawn, names of files]; a last level with 0 leaves no boxes. boxes: [mesh, boxes per place, the first one]; none = the box of the base.
+      // The boxes are hidden by their layer, not by `visible`: that stays the word of the scene, which shows and hides a set as the story goes (the pod of the close-up).
       // r: radius of the place, each: base boxes per place, shift: from the middle of the box to the zero of the part, half(i): turned by 180 degrees, wide: a room, measured to its near side
-      const swap = (base, levels, o = {}) => { if (levels.some(l => l[1].some(n => !has(n)))) return; const inside = base.parent === inner, boxes = o.boxes || [[base]], always = levels[levels.length - 1][0] === 0; boxes.forEach(b => { b[0].visible = false; });
+      const swap = (base, levels, o = {}) => { if (levels.some(l => l[1].some(n => !has(n)))) return; const inside = base.parent === inner, boxes = o.boxes || [[base]], always = levels[levels.length - 1][0] === 0; boxes.forEach(b => { b[0].layers.disableAll(); });
         const W = { base, each: o.each || 1, r: o.r || 1, wide: o.wide ? o.r : 0, half: o.half || null, shift: o.shift || null, boxes: always ? [] : boxes.map(([m, per = 1, first = 0]) => ({ old: m, t: twin(m), per, first })),
           levels: levels.map(([px, names]) => ({ px, k: 0, set: names.flatMap(partsOf).map(([role, geo, n]) => instanced(geo, look(role, inside), base.instanceMatrix.count / (o.each || 1), base, base.castShadow && !/led|glass|panel|duct|copper|pipe/.test(role), n)) })) };
         W.rest = always ? W.levels[W.levels.length - 1] : null; all.push(W); };
@@ -874,7 +875,7 @@ window.PANEL = (K => {
         const e = cam.matrixWorld.elements, key = [e[0], e[1], e[2], e[8], e[9], e[10], e[12], e[13], e[14], cam.fov, S.canvas.height].join(); if (key === seen && !fresh) return; seen = key; fresh = false;
         frustum.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const f = S.canvas.height / (2 * Math.tan(cam.fov * Math.PI / 360)); twins.forEach(t => { t.k = 0; });
         const x = e[12] - B1.c[0], y = -e[14] - B1.c[1], indoors = Math.abs(x * U[0] + y * U[1]) < B1.w / 2 && Math.abs(x * V[0] + y * V[1]) < B1.l / 2 && e[13] < F1 + 7;      // from inside Building 1 nobody sees the yard
-        all.forEach(W => { const far = indoors && W.base.parent !== inner, A = W.base.instanceMatrix.array, n = W.base.parent.visible ? Math.floor(W.base.count / W.each) : 0; W.levels.forEach(l => { l.k = 0; });
+        all.forEach(W => { const far = indoors && W.base.parent !== inner, A = W.base.instanceMatrix.array, n = W.base.parent.visible && W.base.visible ? Math.floor(W.base.count / W.each) : 0; W.levels.forEach(l => { l.k = 0; });
           for (let i = 0; i < n; i++) { const j = 16 * i * W.each; if (A[j] * A[j] + A[j + 1] * A[j + 1] + A[j + 2] * A[j + 2] < 1e-5) continue;            // not built yet
             let level = W.rest; ball.center.set(A[j + 12], A[j + 13], A[j + 14]); ball.radius = W.r; if (!far && frustum.intersectsSphere(ball)) { const px = f / Math.max(1, Math.hypot(ball.center.x - e[12], ball.center.y - e[13], ball.center.z - e[14]) - W.wide); level = W.levels.find(l => px >= l.px); }
             if (level) { QM.fromArray(A, j); if (W.shift) QM.multiply(W.shift); if (W.half && W.half(i)) QM.multiply(HALF); level.set.forEach(m => QM.toArray(m.instanceMatrix.array, 16 * level.k)); level.k++; }
